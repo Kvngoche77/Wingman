@@ -1,0 +1,1377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wingman 💘 — your flirty reply sidekick</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💘</text></svg>">
+<style>
+  :root{
+    --bg:#150f26; --bg2:#1d1433;
+    --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.07);
+    --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.16);
+    --txt:#f4f0ff; --dim:#b6abd6; --dim2:#8d81b0;
+    --pink:#ff5fa2; --violet:#a78bfa; --gold:#ffcf6e; --green:#5eead4;
+    --grad:linear-gradient(120deg,#ff5fa2,#c084fc 55%,#a78bfa);
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(1100px 600px at 85% -10%, rgba(192,132,252,.16), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(255,95,162,.13), transparent 60%),
+      linear-gradient(160deg,var(--bg),var(--bg2));
+    color:var(--txt); min-height:100%; padding:28px 18px 60px;
+  }
+  .wrap{max-width:1080px; margin:0 auto}
+  header{display:flex; align-items:center; gap:14px; margin-bottom:6px; flex-wrap:wrap}
+  .logo{
+    width:52px;height:52px;border-radius:16px;background:var(--grad);
+    display:flex;align-items:center;justify-content:center;font-size:26px;
+    box-shadow:0 8px 24px rgba(255,95,162,.35);
+  }
+  h1{font-size:26px; letter-spacing:.3px}
+  h1 .grad{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .tagline{color:var(--dim); font-size:14px; margin:2px 0 22px 66px}
+  @media(max-width:640px){.tagline{margin-left:0}}
+
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:20px;
+    padding:20px; backdrop-filter:blur(6px);
+  }
+  .card h2{font-size:15px; color:var(--dim); font-weight:600; text-transform:uppercase; letter-spacing:1.2px; margin-bottom:14px}
+
+  .tabs{display:flex; gap:8px; margin-bottom:14px}
+  .tab{
+    flex:1; padding:10px 12px; border-radius:12px; border:1px solid var(--line);
+    background:transparent; color:var(--dim); font-size:14px; font-weight:600; cursor:pointer;
+    transition:.15s;
+  }
+  .tab.active{background:var(--card2); color:var(--txt); border-color:var(--line2)}
+  .tab:hover{color:var(--txt)}
+
+  textarea{
+    width:100%; min-height:170px; resize:vertical; border-radius:14px;
+    background:rgba(0,0,0,.25); border:1px solid var(--line); color:var(--txt);
+    padding:14px; font-size:14.5px; line-height:1.55; font-family:inherit; outline:none;
+  }
+  textarea:focus{border-color:rgba(192,132,252,.55)}
+  textarea::placeholder{color:var(--dim2)}
+  .hint{font-size:12.5px; color:var(--dim2); margin-top:8px; line-height:1.5}
+  .hint b{color:var(--dim)}
+
+  .examples{display:flex; flex-wrap:wrap; gap:7px; margin:12px 0 2px}
+  .chip{
+    font-size:12.5px; padding:6px 11px; border-radius:999px; cursor:pointer;
+    background:rgba(167,139,250,.10); border:1px solid rgba(167,139,250,.28); color:var(--dim);
+    transition:.15s;
+  }
+  .chip:hover{color:var(--txt); border-color:rgba(167,139,250,.6); transform:translateY(-1px)}
+
+  .drop{
+    border:1.5px dashed var(--line2); border-radius:14px; padding:26px 16px; text-align:center;
+    color:var(--dim); cursor:pointer; transition:.15s; background:rgba(0,0,0,.15);
+  }
+  .drop:hover,.drop.over{border-color:var(--pink); color:var(--txt); background:rgba(255,95,162,.06)}
+  .drop .big{font-size:30px; margin-bottom:8px}
+  .drop small{color:var(--dim2); display:block; margin-top:6px}
+  #shotPreview{max-width:100%; max-height:260px; border-radius:12px; margin-top:12px; display:none; border:1px solid var(--line)}
+  .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  .check{display:flex; gap:7px; align-items:center; font-size:13px; color:var(--dim); cursor:pointer; user-select:none}
+  .check input{accent-color:var(--pink)}
+
+  .settings{margin-top:16px; padding-top:16px; border-top:1px solid var(--line); display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  @media(max-width:480px){.settings{grid-template-columns:1fr}}
+  .field label{display:block; font-size:12px; color:var(--dim2); margin-bottom:6px; font-weight:600; letter-spacing:.4px}
+  select,input[type=text]{
+    width:100%; padding:9px 11px; border-radius:11px; background:rgba(0,0,0,.25);
+    border:1px solid var(--line); color:var(--txt); font-size:13.5px; font-family:inherit; outline:none;
+  }
+  select:focus,input[type=text]:focus{border-color:rgba(192,132,252,.55)}
+  select option{background:#221939}
+  .spiceRow{display:flex; align-items:center; gap:10px}
+  input[type=range]{flex:1; accent-color:var(--pink); cursor:pointer}
+  #spiceLabel{font-size:13px; min-width:78px; text-align:right; color:var(--gold); font-weight:600}
+
+  .btn{
+    border:none; cursor:pointer; font-family:inherit; font-weight:700; border-radius:14px;
+    transition:.15s; font-size:15px;
+  }
+  .btn-main{
+    width:100%; margin-top:16px; padding:15px; color:#fff; background:var(--grad);
+    box-shadow:0 8px 26px rgba(255,95,162,.35); letter-spacing:.3px;
+  }
+  .btn-main:hover{transform:translateY(-2px); box-shadow:0 12px 32px rgba(255,95,162,.45)}
+  .btn-main:active{transform:translateY(0)}
+  .btn-ghost{
+    padding:10px 16px; background:var(--card2); color:var(--txt); border:1px solid var(--line2); font-size:13.5px;
+  }
+  .btn-ghost:hover{border-color:rgba(192,132,252,.6)}
+  .btn-ghost:disabled{opacity:.45; cursor:wait}
+
+  /* results */
+  .empty{text-align:center; padding:48px 16px; color:var(--dim2)}
+  .empty .big{font-size:42px; margin-bottom:12px}
+  .empty p{font-size:14px; line-height:1.6; max-width:300px; margin:0 auto}
+
+  .ctx{display:flex; align-items:flex-start; gap:10px; margin-bottom:14px}
+  .ctxChip{
+    display:inline-flex; align-items:center; gap:7px; padding:7px 13px; border-radius:999px;
+    background:rgba(94,234,212,.09); border:1px solid rgba(94,234,212,.3); color:var(--green);
+    font-size:13px; font-weight:700; white-space:nowrap;
+  }
+  .why{font-size:12.5px; color:var(--dim2); line-height:1.5; padding-top:6px}
+
+  .theirMsg{
+    background:rgba(255,255,255,.09); border:1px solid var(--line);
+    border-radius:16px 16px 16px 4px; padding:11px 14px; font-size:14px; line-height:1.5;
+    max-width:92%; margin-bottom:18px; color:var(--txt); white-space:pre-wrap;
+  }
+  .theirMsg .who{display:block; font-size:11px; color:var(--dim2); margin-bottom:4px; font-weight:700; letter-spacing:.5px}
+
+  .reply{
+    border-radius:16px; padding:15px 16px; margin-bottom:12px; position:relative;
+    animation:pop .35s ease both; border:1px solid var(--line);
+  }
+  .reply:nth-child(2){animation-delay:.06s}.reply:nth-child(3){animation-delay:.12s}
+  @keyframes pop{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+  .reply.best{
+    background:linear-gradient(135deg,rgba(255,95,162,.14),rgba(167,139,250,.14));
+    border-color:rgba(255,95,162,.45); box-shadow:0 6px 24px rgba(255,95,162,.12);
+  }
+  .reply.alt{background:var(--card)}
+  .rLabel{font-size:11.5px; font-weight:800; letter-spacing:1px; text-transform:uppercase; margin-bottom:7px}
+  .best .rLabel{color:var(--pink)}
+  .alt .rLabel{color:var(--violet)}
+  .rText{font-size:15.5px; line-height:1.55; padding-right:66px; white-space:pre-wrap}
+  .rText .fill{background:rgba(255,207,110,.18); color:var(--gold); border-radius:5px; padding:0 4px; font-weight:600}
+  .copy{
+    position:absolute; top:12px; right:12px; padding:7px 12px; font-size:12px; font-weight:700;
+    border-radius:9px; border:1px solid var(--line2); background:rgba(0,0,0,.28); color:var(--dim); cursor:pointer;
+    transition:.15s; font-family:inherit;
+  }
+  .copy:hover{color:var(--txt); border-color:var(--pink)}
+  .copy.done{color:var(--green); border-color:rgba(94,234,212,.5)}
+
+  .notes{margin-top:4px}
+  .note{
+    font-size:12.5px; color:var(--gold); background:rgba(255,207,110,.07);
+    border:1px solid rgba(255,207,110,.22); border-radius:11px; padding:9px 12px; margin-top:8px; line-height:1.5;
+  }
+  .remixRow{display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:10px; flex-wrap:wrap}
+  .kbd{font-size:11.5px; color:var(--dim2)}
+
+  footer{margin-top:26px; text-align:center; font-size:12px; color:var(--dim2); line-height:1.7}
+  footer b{color:var(--dim)}
+
+  #toast{
+    position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(80px);
+    background:#241b3e; border:1px solid var(--line2); color:var(--txt); padding:12px 20px;
+    border-radius:14px; font-size:14px; font-weight:600; box-shadow:0 10px 30px rgba(0,0,0,.5);
+    transition:.25s; opacity:0; z-index:50; pointer-events:none; max-width:90vw; text-align:center;
+  }
+  #toast.show{transform:translateX(-50%) translateY(0); opacity:1}
+  .spin{display:inline-block; animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">💘</div>
+    <h1>Wing<span class="grad">man</span></h1>
+  </header>
+  <p class="tagline">Paste the chat or drop a screenshot. Get the best reply + two alternatives — simple, confident, fun &amp; flirty. 😏</p>
+
+  <div class="grid">
+    <!-- ============ INPUT ============ -->
+    <section class="card">
+      <h2>The chat</h2>
+      <div class="tabs">
+        <button class="tab active" id="tabText">💬 Paste text</button>
+        <button class="tab" id="tabShot">📸 Screenshot</button>
+      </div>
+
+      <div id="paneText">
+        <textarea id="chatInput" placeholder="Paste the conversation here…&#10;&#10;Me: just tried that new ramen place 🍜&#10;Them: lol nice&#10;&#10;…or just paste their last message."></textarea>
+        <p class="hint">💡 Tip: mark lines with <b>Me:</b> / <b>Them:</b> for smarter context. No labels? I'll treat the <b>last line as theirs</b>.</p>
+        <div class="examples">
+          <span style="font-size:12px;color:var(--dim2);align-self:center">Try:</span>
+          <button class="chip" data-ex="dry">😐 Dry reply</button>
+          <button class="chip" data-ex="hey">👋 Fresh “heyyy”</button>
+          <button class="chip" data-ex="compliment">😍 Compliment</button>
+          <button class="chip" data-ex="plans">📅 Making plans</button>
+          <button class="chip" data-ex="sad">💛 Rough day</button>
+        </div>
+      </div>
+
+      <div id="paneShot" class="hidden">
+        <div class="drop" id="drop">
+          <div class="big">📸</div>
+          Drop a chat screenshot here<br>or click to choose a file
+          <small>You can also just paste an image (Ctrl/Cmd+V)</small>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" class="hidden">
+        <img id="shotPreview" alt="screenshot preview">
+        <div class="row" style="margin-top:12px">
+          <button class="btn btn-ghost" id="readShot" disabled>🔍 Read screenshot</button>
+          <label class="check"><input type="checkbox" id="swapSides"> My bubbles are on the left</label>
+        </div>
+        <p class="hint" id="ocrStatus">Screenshots are read <b>privately</b> — on this device or right in your browser. Left bubbles = them, right = you. You'll get editable text to double-check.</p>
+      </div>
+
+      <div class="settings">
+        <div class="field">
+          <label>WHO IS THIS? 💭</label>
+          <select id="rel">
+            <option value="auto">Auto — read the vibe</option>
+            <option value="new">New match / just met</option>
+            <option value="crush">Crush / talking stage</option>
+            <option value="partner">Partner / already together</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>SPICE LEVEL 🌶️</label>
+          <div class="spiceRow">
+            <input type="range" id="spice" min="1" max="3" step="1" value="2">
+            <span id="spiceLabel">Flirty 😏</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>THEIR NAME (OPTIONAL)</label>
+          <input type="text" id="theirName" placeholder="e.g. Maya" maxlength="24">
+        </div>
+        <div class="field">
+          <label>LAST MESSAGE IS FROM…</label>
+          <select id="lastFrom">
+            <option value="auto">Auto-detect</option>
+            <option value="them">Them — I need a reply</option>
+            <option value="me">Me — left on read 😅</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-main" id="go">✨ Get my replies</button>
+      <p class="hint" style="text-align:center; margin-top:8px">Ctrl/Cmd + Enter works too</p>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section class="card" id="resultsCard">
+      <h2>Your replies</h2>
+      <div id="empty" class="empty">
+        <div class="big">😏</div>
+        <p>Drop a chat on the left and I'll handle the flirting.<br><br>You bring the screenshot. I bring the charm.</p>
+      </div>
+      <div id="results" class="hidden">
+        <div class="ctx">
+          <span class="ctxChip" id="ctxChip"></span>
+          <span class="why" id="ctxWhy"></span>
+        </div>
+        <div class="theirMsg"><span class="who" id="whoLabel">THEM</span><span id="theirText"></span></div>
+        <div id="replies"></div>
+        <div class="notes" id="notes"></div>
+        <div class="remixRow">
+          <button class="btn btn-ghost" id="remix">🔀 Remix — new set</button>
+          <span class="kbd">Same vibe, fresh lines. Copy any card ➜</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <b>100% private</b> — everything runs locally, your chats never leave this app.<br>
+    Wingman's rule #1: the reply gets their attention. <b>You</b> keep it. 😉
+  </footer>
+</div>
+<div id="toast"></div>
+
+<script>
+/*ENGINE-START*/
+"use strict";
+
+// ---------- utilities ----------
+function norm(s){ return (s||"").toLowerCase().replace(/\s+/g," ").trim(); }
+function has(t, re){ return re.test(t); }
+function rand(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+// ---------- chat parsing ----------
+function parseChat(raw, lastFrom){
+  const lines = (raw||"").split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  if(!lines.length) return {lines:[], target:"", prevMine:"", lastWho:null};
+  const meRe   = /^(me|you|myself|moi)\s*[:\-–]\s*/i;
+  const themRe = /^(them|they|her|him|bae|crush|they\/them)\s*[:\-–]\s*/i;
+  const namedRe = /^(?:\[[^\]]*\]\s*)?([A-Za-z][A-Za-z0-9 _.'-]{0,24}):\s+(.*)$/;
+  const parsed = [];
+  const names = [];
+  for(const line of lines){
+    // strip WhatsApp-style timestamp "[30/12, 21:14] Name: msg"
+    const noTs = line.replace(/^\[\d{1,2}[\/.\-]\d{1,2}([\/.\-]\d{2,4})?,?\s+\d{1,2}:\d{2}(:\d{2})?\s*([APap]\.?[Mm]\.?)?\]\s*/,"");
+    if(meRe.test(noTs)){ parsed.push({who:"me", text:noTs.replace(meRe,"")}); continue; }
+    if(themRe.test(noTs)){ parsed.push({who:"them", text:noTs.replace(themRe,"")}); continue; }
+    const m = /^(https?|ftp|file)\b/i.test(noTs) ? null : noTs.match(namedRe);
+    if(m){
+      const nm = m[1].trim();
+      if(!names.includes(nm)) names.push(nm);
+      parsed.push({who:"name:"+nm.toLowerCase(), text:m[2]});
+      continue;
+    }
+    parsed.push({who:null, text:noTs});
+  }
+  // resolve named speakers: 2 names -> last speaker is "them", other is "me"
+  if(names.length===2){
+    let lastNamed=null;
+    for(let i=parsed.length-1;i>=0;i--){ if(parsed[i].who && parsed[i].who.startsWith("name:")){ lastNamed=parsed[i].who; break; } }
+    for(const p of parsed){
+      if(p.who && p.who.startsWith("name:")) p.who = (p.who===lastNamed) ? "them" : "me";
+    }
+  } else if(names.length===1){
+    for(const p of parsed){ if(p.who && p.who.startsWith("name:")) p.who="them"; }
+  }
+  for(const p of parsed){ if(!p.who) p.who="them"; }
+
+  let lastWho = parsed[parsed.length-1].who;
+  if(lastFrom==="me") lastWho="me";
+  if(lastFrom==="them"){
+    // force: find last line, call it theirs
+    parsed[parsed.length-1].who="them"; lastWho="them";
+  }
+
+  let target="", prevMine="";
+  if(lastWho==="them"){
+    const tail=[];
+    for(let i=parsed.length-1;i>=0 && parsed[i].who==="them" && tail.length<3;i--) tail.unshift(parsed[i].text);
+    target = tail.join(" ");
+    for(let i=parsed.length-1;i>=0;i--){ if(parsed[i].who==="me"){ prevMine=parsed[i].text; break; } }
+  } else {
+    const tail=[];
+    for(let i=parsed.length-1;i>=0 && parsed[i].who==="me" && tail.length<3;i--) tail.unshift(parsed[i].text);
+    target = tail.join(" ");
+    prevMine = target;
+  }
+  return {lines:parsed, target, prevMine, lastWho};
+}
+
+// ---------- context detection ----------
+function detectContext(target, prevMine, lastWho){
+  const t = norm(target);
+  const p = norm(prevMine);
+  if(!t) return null;
+  if(lastWho==="me") return "nudge";
+
+  const emojiOnly = /^[\p{Extended_Pictographic}\p{Emoji_Component}\u200d\ufe0f\s]+$/u.test(target.trim());
+  const isQ = /\?/.test(t) || /^(what|when|where|why|how|who|do|does|did|are|is|can|could|would|will|have|has)\b/.test(t);
+
+  if(emojiOnly){
+    if(/😍|🥰|❤️|💕|💖|😘|🔥|🥵|💘|💗/.test(target)) return "emojiflirt";
+    if(/😂|🤣|💀|😭/.test(target)) return "emojilaugh";
+    return "dry";
+  }
+
+  if(has(t,/\b(bad day|rough (day|night|week)|stressed|exhausted|so tired|really tired|sad|upset|annoyed|anxious|depressed|sick|not (feeling )?(great|good|ok|okay)|terrible|awful|crying|cried|heartbroken|broke up|passed away|funeral|got fired|layoff|panic|overwhelmed|lonely|hard day|hard week)\b/)) return "sad";
+  if(has(t,/\b(good ?night|gn|nighty|sleep well|sweet dreams|going to (bed|sleep)|off to bed|bedtime|night night)\b/)) return "goodnight";
+  if(has(t,/\b(good ?morning|gm|rise and shine|wakey)\b/) || /^morning\b/.test(t)) return "goodmorning";
+  if(has(t,/\b(sorry|my bad|just saw (this|your|ur)|been (so )?busy|fell asleep|passed out|crazy (day|week)|late reply|forgive me|so busy)\b/)) return "apology";
+  if(has(t,/\b(hey stranger|long time|been a (while|minute)|it'?s been (ages|a while|forever))\b/)) return "stranger";
+  if(has(t,/\b(player|bet (you|u) (say|do|tell)|say that to all|to all the (girls|boys|guys)|you wish|in your dreams|sure (you|u) (do|are)|we'?ll see|prove it|oh really|is that so|yeah right|whatever you say|likely story|i don'?t believe (you|u)|you'?re (such )?a (flirt|menace|problem))\b/)) return "shittest";
+  if(has(t,/\b(send (a )?(pic|photo|selfie|snap)|pic\?|selfie\?|let me see (you|u)|show me (you|ur face)|face reveal)\b/)) return "picrequest";
+  if(has(t,/\b(miss (you|u)|thinking (about|of) (you|u)|can'?t stop thinking|wish (you|u) were|come (over|thru|through)|cuddle|kiss|want (you|u)|need (you|u)|you'?re trouble|dream(ed|t)? (about|of) (you|u)|last night|love (you|u)|ily)\b/)) return "flirty";
+  if(has(t,/\b(cute|hot|beautiful|handsome|pretty|gorgeous|sexy|stunning|adorable|so fine|love (your|ur)|your (smile|eyes|hair|voice|laugh|style)|you look (good|great|amazing)|you'?re (so )?(funny|sweet|charming|smooth)|you are (so )?(funny|sweet))\b/) || /😍|🥰|🥵|😘/.test(target)) return "compliment";
+  if(has(t,/what (are|r) (you|u) doing.*(mon|tues|wednes|thurs|fri|satur|sun|weekend|tomorrow|tonight)/) ||
+     (has(t,/\b(free|plans|wanna|want to|let'?s|hang ?out|grab|link ?up|meet ?up|take (you|u)|see (you|u)|come (along|with)|what time|when (are|can|do|should)|are (you|u) (around|doing))\b/) && (isQ || has(t,/\b(let'?s|wanna|want to|should|grab|link|meet|hang)\b/)))) return "plans";
+  if(/^(?:(yes+|yeah+|yep+|yup+|ya|sure|ok(ay)?|sounds (good|great|perfect|like a plan)|i'?m down|down|let'?s do it|can'?t wait|perfect|deal|bet|definitely|absolutely|for sure)[.!😏😌🔥❤️😂🙌 ]+)+$/.test(t+" ") && p) return "agree";
+  if(has(t,/\b(wyd|what (are|r) (you|u) (doing|up to)|what (you|u) (doing|up to)|whatchu doing|you up|what'?s (you|u) up to)\b/)) return "wyd";
+  if(has(t,/\b(how (are|r) (you|u)|hru|how'?s (your|ur|the) (day|night|morning|week|weekend|everything|life)|how (was|were) (your|ur) (day|night|weekend|week)|how (are|r) things|how (you|u) (doing|doin)|how'?s it going|how have (you|u) been)\b/)) return "howareyou";
+  if(has(t,/\b(what do (you|u) do|what'?s (your|ur) job|do (you|u) work|where do (you|u) work|for a living|do (you|u) study|what are (you|u) studying)\b/)) return "aboutjob";
+  if(has(t,/\b(where (are|r) (you|u) from|where do (you|u) live|where (you|u) from|what city|whereabouts)\b/)) return "aboutfrom";
+  if(has(t,/\b(how old|(your|ur) age)\b/)) return "aboutage";
+  if(has(t,/\b((your|ur) type|have a type|what do (you|u) look for|are (you|u) single|seeing anyone|have a (boyfriend|girlfriend|partner))\b/)) return "abouttype";
+  if(has(t,/\b(tell me about (yourself|you|urself)|describe (yourself|urself)|what are (you|u) into|(your|ur) hobbies|for fun|fun fact)\b/)) return "aboutgeneric";
+  if(/^(hey+|hi+|hello+|heyy+|yo|sup|what'?s up|wassup|hiya|howdy|good (evening|afternoon))\b/.test(t) && t.length<30 && !isQ) return "greeting";
+  if(has(t,/^(what'?s up|wassup|sup)\b/)) return "greeting";
+  const stripped = t.replace(/[\s!.,?~"']/g,"");
+  if(stripped.length<=3 || /^(lol|lmao|lmfao|haha+|hehe+|kk?|ok(ay)?|cool|nice|yeah|yep|yup|ya|same|fr|true|wow|damn|word|bet|aight|interesting|oh+|ah+|hmm+|mm+)+$/.test(stripped)) return "dry";
+  if(has(t,/\b(gym|workout|working out|lifting|leg day|cardio|running|yoga|pilates)\b/)) return "gym";
+  if(has(t,/\b(work|office|boss|meeting|shift|deadline|coworker|my job)\b/)) return "work";
+  if(has(t,/\b(food|hungry|eating|dinner|lunch|breakfast|brunch|cook|cooking|pizza|sushi|tacos|ramen|pasta|burger|dessert|cake|snack|coffee|tea)\b/)) return "food";
+  if(has(t,/\b(trip|vacation|holiday|flight|flying|beach|travel|traveling|travelling|abroad|passport|hotel)\b/)) return "travel";
+  if(has(t,/\b(song|music|playlist|album|concert|movie|film|netflix|show|series|watching|binge|anime|episode|podcast|book|reading|gaming|playing)\b/)) return "media";
+  if(isQ) return "question";
+  return "pivot";
+}
+
+// ---------- slot extraction ----------
+function extractSlots(target){
+  const t = norm(target);
+  const slots = {};
+  const act = t.match(/\b(coffee|drinks?|cocktails?|wine|beer|dinner|lunch|breakfast|brunch|movie|cinema|dessert|ice cream|sushi|pizza|tacos|ramen|food|walk|hike|bowling|arcade|karaoke|beach|museum|concert|date)\b/);
+  if(act){
+    const a = act[1];
+    slots.activity =
+      /^(drinks?|cocktails?|wine|beer)$/.test(a) ? "drinks" :
+      /^(dinner|lunch|food|sushi|pizza|tacos|ramen)$/.test(a) ? "dinner" :
+      /^(movie|cinema)$/.test(a) ? "a movie" :
+      /^(breakfast|brunch)$/.test(a) ? "brunch" :
+      /^(date)$/.test(a) ? "drinks" : a;
+  } else slots.activity = "drinks";
+  const day = t.match(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight|this weekend)\b/);
+  slots.day = day ? day[1] : "Friday";
+  const topic = t.match(/\b(gym|work|food|travel|music|netflix|coffee|dog|cat|book|game|hike|beach|tattoo|car|guitar|photography)\b/);
+  if(topic) slots.topic = topic[1];
+  const words = t.replace(/[^\w\s']/g,"").split(/\s+/).filter(Boolean);
+  if(words.length) slots.lastword = words[words.length-1];
+  return slots;
+}
+
+// ---------- template bank ----------
+// entry: [text, spiceLevel(1-3), tag?]  tag: "close" = not for brand-new matches, "partner" = partners only
+const BANK = {
+  greeting:{ label:"Fresh hello", emoji:"👋",
+    why:"An opener is a blank canvas — bring energy and give them something to respond to.",
+    best:[
+      ["Well hey there. You just made my phone a lot more interesting 😏",2],
+      ["Hey you. Perfect timing — I was just looking for trouble 😌",2],
+      ["Hey! I'd ask how you are, but you're clearly doing better now that I'm here 😏",2],
+      ["Hey you 🙂 What's the highlight of your day so far?",1],
+      ["Hello hello. Quick question before we start: are you always this good at timing, or did you wait for me to pick up my phone? 😄",1]
+    ],
+    playful:[
+      ["“{lastword}”? That's it? I expected at least a little jazz hands 🙌😂",2],
+      ["Hey hey. Careful — I'm in a dangerously good mood today 😄",1],
+      ["Look who it is. My screen just got 20% better looking 😌",2],
+      ["Hi! Fair warning: I'm way more fun than whatever you were about to do 😄",1]
+    ],
+    bold:[
+      ["Hey trouble. Miss me already? 😏",3],
+      ["There's my favorite notification 🔥 What are you up to?",2],
+      ["Hey you. So… when do I get to see you instead of just read you? 😏",3],
+      ["Hey {name}. I was hoping you'd text. Don't let it go to your head 😏",2]
+    ]},
+  howareyou:{ label:"Checking in", emoji:"☀️",
+    why:"They're opening the door — answer with warmth, then bounce the ball back.",
+    best:[
+      ["Better now that you asked 😏 How's yours going?",2],
+      ["Solid day — but it just got an upgrade. You?",2],
+      ["Pretty good! Busy but the good kind. How's your day treating you?",1],
+      ["Can't complain — and if I could, you'd be the first to hear about it 😌 You?",1]
+    ],
+    playful:[
+      ["Surviving on coffee and charm. One of those is running low 😂 You?",1],
+      ["I'd rate it a 7. Your message just bumped it to a 9 😌",2],
+      ["Good, but I'd trade the whole day for one interesting story from yours. Go 😄",1],
+      ["Living the dream. The dream is mostly snacks, but still 😂 How about you?",1]
+    ],
+    bold:[
+      ["Good — though it's missing one thing. Hint: it's you 😏",3],
+      ["Busy being adorable. It's exhausting 😌 How's your day, gorgeous?",3],
+      ["Better if you were in it. Just being honest 🔥 You?",3],
+      ["My day was fine. My night has potential though… depends on you 😏",2,"close"]
+    ]},
+  wyd:{ label:"“Wyd?”", emoji:"👀",
+    why:"“Wyd” is an invitation, not a question. Answer with a hook, not a status report.",
+    best:[
+      ["Honestly? Half productive, half wondering what you're up to 😏 You?",2],
+      ["Just chilling — but I'd upgrade to whatever you're suggesting 😌",2],
+      ["Taking it easy for once 🙂 You? Tell me something good.",1],
+      ["Nothing that couldn't be improved by you. What's your move? 😏",2]
+    ],
+    playful:[
+      ["Plotting something. You might be involved 😏",2],
+      ["Currently accepting applications for a distraction. You're first in line 😂",2],
+      ["Trying to decide if tonight needs chaos or comfort. You're voting 😄",1],
+      ["Professional overthinker, currently off duty. You? 😌",1]
+    ],
+    bold:[
+      ["Not much… yet. Depends what you're suggesting 😏",3],
+      ["Lying here wondering when you'll stop texting me and start seeing me 😏",3],
+      ["You up? Because suddenly my plans just changed 🔥",3,"close"],
+      ["Thinking about you. Obviously. Next question 😌",3,"close"]
+    ]},
+  goodnight:{ label:"Goodnight", emoji:"🌙",
+    why:"End the day on a high note — leave them smiling at their ceiling.",
+    best:[
+      ["Night, you. Sleep well — I'll be back to causing problems tomorrow 😏",2],
+      ["Goodnight 🌙 Don't let the bedbugs flirt with you, that's my job.",2],
+      ["Night night! Sleep well, you've earned it 🌙",1],
+      ["Sweet dreams. Today was better with you in it 😌",1]
+    ],
+    playful:[
+      ["Goodnight! If you dream about me, I expect full details tomorrow 😌",2],
+      ["Sleep tight. I'd say sweet dreams, but I'm not there, so… decent dreams 🤷😂",2],
+      ["Night! Setting my alarm for a reasonable hour and immediately ignoring it. You? 😂",1],
+      ["Okay fine, go sleep. But tomorrow you owe me a conversation with actual sentences 😌",2]
+    ],
+    bold:[
+      ["Night, gorgeous. Try not to miss me too much — I know it's hard 😌🔥",3],
+      ["Sweet dreams. My bed's taking applications, just saying 😏",3,"close"],
+      ["Goodnight 😘 That one's a preview.",3,"close"],
+      ["Night you. Dream of me — I'll know if you don't 😏",2]
+    ]},
+  goodmorning:{ label:"Good morning", emoji:"☀️",
+    why:"A morning text means you're their first thought. Reward that.",
+    best:[
+      ["Morning, sunshine ☀️ You're dangerously good at making me smile before coffee.",2],
+      ["Morning! ☀️ Best notification I've woken up to. How'd you sleep?",2],
+      ["Morning you 🙂 Slept well? Tell me today's going to be good to you.",1],
+      ["Good morning! You beat my coffee to making me functional ☕😄",1]
+    ],
+    playful:[
+      ["Morning! You're up early… or never slept. Either way, flattered I'm your first text 😏",2],
+      ["Good morning to you too, future favorite person ☕😄",2],
+      ["Rise and shine! I've been awake for 4 minutes and you've already improved things 😌",1],
+      ["Morning! On a scale of 1 to zombie, how alive are we? 😂",1]
+    ],
+    bold:[
+      ["Morning, gorgeous. Honestly the best part of waking up 🔥",3],
+      ["Morning you. Wish you were here instead of my alarm 😏",3,"close"],
+      ["Good morning 😘 Come make me coffee and I'm yours forever. Negotiable on the forever.",3,"close"],
+      ["Morning. You, me, brunch this week. I don't make the rules 😏",3]
+    ]},
+  compliment:{ label:"They complimented you", emoji:"😍",
+    why:"Take the compliment like you've heard it before — confident, warm, then flip it back.",
+    best:[
+      ["Careful, keep talking like that and I'll start thinking you're into me 😏",2],
+      ["Well, you clearly have excellent taste 😌 But seriously — thank you, that made my day.",2],
+      ["Okay, that made me smile. Thank you 🙂 You're not so bad yourself.",1],
+      ["Stop, you'll make me blush… okay don't stop. But also, look who's talking 😏",2]
+    ],
+    playful:[
+      ["I know, right? 😂 Kidding… mostly. That genuinely made my day, thank you.",1],
+      ["Flattery will get you everywhere. Seriously. Everywhere 😏",2],
+      ["Adding this to my highlight reel. You're officially good for my ego 😂",1],
+      ["You say that NOW, after I already got dressed today? 😌",1]
+    ],
+    bold:[
+      ["You're not so bad yourself, gorgeous. We'd cause problems together 🔥",3],
+      ["Keep the compliments coming and I might just have to take you out 😏",3],
+      ["That's a bold thing to say to someone like me. I like bold 😏",2],
+      ["You're cute when you flirt. Do it again 😌",3]
+    ]},
+  flirty:{ label:"They're flirting hard", emoji:"🔥",
+    why:"They leaned in — match the energy and turn the tension into a plan.",
+    best:[
+      ["Miss me already? We're off to a dangerous start 😏",2,"close"],
+      ["Careful saying things like that — I might start holding you to them 😌",2],
+      ["Miss your face. Come fix that 😘",2,"partner"],
+      ["You're playing with fire… and honestly? Respect 🔥",2]
+    ],
+    playful:[
+      ["Oh, you miss me? Say it again, slower 😌😂",2,"close"],
+      ["Careful — I get attached to people who say cute things like that 😏",2],
+      ["Wow, straight for the heart. No warm-up lap? 😂 I'm into it.",2],
+      ["Okay Romeo, save some charm for the rest of us 😌",1]
+    ],
+    bold:[
+      ["Then do something about it. When am I seeing you? 😏",3],
+      ["Wish you were here too. This couch has a you-shaped problem 😏",3,"close"],
+      ["Keep talking like that and I'll show up at your door 🔥",3,"partner"],
+      ["You have no idea what you're starting. See you soon 😏",3,"close"]
+    ]},
+  shittest:{ label:"Playful challenge", emoji:"😏",
+    why:"This is a test wrapped in a tease. Never defend — agree, amplify, flip it.",
+    best:[
+      ["Guilty 😌 But you're the only one getting the premium version.",2],
+      ["Only to the ones worth the effort. So… congrats, you made the list 😏",2],
+      ["Ha, fair. But no — you're getting the honest version. Lucky you 😌",1],
+      ["I could plead innocent, but we both know I'm not 😏",2]
+    ],
+    playful:[
+      ["Wow, the audacity 😂 I'm selectively charming. You should feel honored.",2],
+      ["I'd deny it, but where's the fun in being predictable 😏",2],
+      ["Suspicious AND cute? Dangerous combination you've got there 😌",2],
+      ["That's a bold accusation from someone who keeps texting me back 😂",2]
+    ],
+    bold:[
+      ["Test me and find out. I don't disappoint 😏🔥",3],
+      ["You can doubt me all you want — I'll be over here being right 😌",2],
+      ["Prove it? Alright. {day}. You, me, {activity}. Evidence will be provided 😏",3],
+      ["Keep doubting me, gorgeous. I love a challenge 🔥",3]
+    ]},
+  dry:{ label:"Dry reply", emoji:"😐",
+    why:"They gave you nothing. Don't chase — tease lightly or restart with a real question.",
+    best:[
+      ["Riveting stuff 😂 Alright, my turn — two truths and a lie. Go.",2],
+      ["I see we're at the one-word stage. Cute. Let's fix that: most chaotic thing you've done this week? 😏",2],
+      ["You're a person of few words 😄 Tell me one good thing from your day.",1],
+      ["Okay, I'll carry us for one more round 😌 What's something you're weirdly good at?",1]
+    ],
+    playful:[
+      ["“{lastword}”. Bold. Mysterious. Slightly criminal 😂 Your turn to actually try.",2],
+      ["I'm carrying this conversation like a gym bag. Your turn to lift 😌😂",2],
+      ["That reply had the emotional depth of a puddle. I say that with love 😂",2],
+      ["Blink twice if you're being held hostage by boring people 😂",1]
+    ],
+    bold:[
+      ["That reply was so dry I need water 💀 Come on, flirt back a little 😏",3],
+      ["You're lucky you're cute, because that reply gave me nothing 😌",3],
+      ["One-word replies? Bold strategy. Let's see if it pays off when I ask you out 😏",3],
+      ["I'll allow it this once. Next message better have at least THREE words 😌",2]
+    ]},
+  emojilaugh:{ label:"They're laughing", emoji:"😂",
+    why:"You made them laugh — that's currency. Cash it in with a playful push.",
+    best:[
+      ["Glad I amuse you 😌 My work here is done. …okay fine, your turn to make ME laugh.",2],
+      ["I'm funny AND good-looking. It's honestly unfair to everyone else 😏",2],
+      ["Making you laugh is my new favorite hobby 😄",1],
+      ["See? This is why we work. I'm comedy, you're the audience 😌",1]
+    ],
+    playful:[
+      ["Laugh all you want, I meant every word 😂 …mostly.",1],
+      ["You laughing at me or with me? Choose carefully 😌",2],
+      ["I accept payment in laughs and coffee. You're halfway to owing me 😏",2],
+      ["Careful, people who laugh at my jokes tend to fall for me. Rules are rules 😌",2]
+    ],
+    bold:[
+      ["Keep laughing like that and I'll have to hear it in person 😏",3],
+      ["Cute laugh. I bet it's even better out loud. Let's test that theory 🔥",3],
+      ["I'm even funnier after {activity}. Just so you know what you're missing 😏",3],
+      ["You think that's funny? Wait till you meet me 😌🔥",3]
+    ]},
+  emojiflirt:{ label:"Heart-eyes energy", emoji:"😍",
+    why:"Emoji-only but flirty — they're interested and lazy. Make it easy to keep going.",
+    best:[
+      ["I'll take that as a compliment 😏 Use your words though, I know you have them.",2],
+      ["Strong emoji game. Weak word game. Let's balance that out — how's your day? 😌",2],
+      ["A whole emoji? For me? You shouldn't have 😄 Seriously though, hi — how are you?",1],
+      ["Noted: you're obsessed. Moving on 😏 What are you up to today?",2]
+    ],
+    playful:[
+      ["Ah yes, the ancient art of emoji flirting. Respect 😂 Your move: actual sentence.",2],
+      ["I'm fluent in emoji. That one translates to “take me out” 😌 Am I close?",2],
+      ["😍 back at you. There. Now we've both contributed nothing. Coffee this week? 😂",2],
+      ["Rate my reply: 😎 …okay we're terrible at this. Tell me about your day instead 😄",1]
+    ],
+    bold:[
+      ["That emoji better mean what I think it means 😏",3],
+      ["Save that face for when you see me in person 🔥",3],
+      ["Hearts and fire? Someone's down bad. Good 😌",3],
+      ["You. Me. {activity}. This week. The emojis have spoken 😏",3]
+    ]},
+  plans:{ label:"Making plans", emoji:"📅",
+    why:"Logistics with flirtation — be decisive, lock a day, keep it light.",
+    best:[
+      ["I could be free… depends what you're planning 😏 What did you have in mind?",2],
+      ["For you? I'll check my very busy schedule of doing nothing 😌 When works?",2],
+      ["Yeah, I'm around! What are you thinking — {activity}?",1],
+      ["{day} works for me. {activity}? I know a spot 😌",1]
+    ],
+    playful:[
+      ["Depends — is this a date, or should I bring my lawyer? 😏",2],
+      ["“Free” is a strong word. Persuade me 😌 …okay fine, when and where?",2],
+      ["I'm free, but I come with terms and conditions: good food, bad jokes, zero boring moments 😄",1],
+      ["Let me consult my calendar… it says “finally” 😂 {day}?",2]
+    ],
+    bold:[
+      ["Yes. {activity}, {day}. I'm deciding for both of us now 😏",3],
+      ["Skip the small talk — {day}, {activity}, just us. Deal? 🔥",3],
+      ["I'm free {day} and you're coming. That's the plan. Any objections? 😌",3],
+      ["Say when and I'll make it the best part of your week 😏",3]
+    ]},
+  agree:{ label:"They said yes", emoji:"✅",
+    why:"They agreed — don't stall. Lock the details with confidence.",
+    best:[
+      ["Perfect. It's a date then 😏 I'll sort the details — you just bring that energy.",2],
+      ["Great — let's lock it in. What day works best for you?",1],
+      ["Love a person who commits 😌 {day} work?",1],
+      ["Done deal. You won't regret it — I'm delightful 😏",2]
+    ],
+    playful:[
+      ["Deal. No take-backs, I have witnesses 😌📝",1],
+      ["Look at us, being all decisive. I like it 😏",2],
+      ["Excellent choice. Your judgment is impeccable, honestly 😌",1],
+      ["Screenshotting this as evidence. You're locked in now 😂",1]
+    ],
+    bold:[
+      ["Good choice. You have no idea what you signed up for 😏🔥",3],
+      ["Done. Wear something you feel good in — I'll handle the rest 😌",3],
+      ["Perfect. {day} then. Try not to think about me too much before then 😏",3],
+      ["It's settled. Cancel your other plans, I'm the main event now 🔥",3]
+    ]},
+  sad:{ label:"Rough moment", emoji:"💛", support:true,
+    why:"Read the room: they need warmth, not rizz. Show up like someone worth keeping.",
+    note:"Keeping it warm, not spicy 💛 Charm can wait — being someone they can lean on is the real move.",
+    best:[
+      ["Hey, that sounds really rough. I'm sorry 🤍 Want to vent about it, or want a distraction? I'm good for either.",1],
+      ["That's a lot to carry. I'm here — talk to me, or I'll just keep you company.",1],
+      ["Ugh, I'm sorry. Some days are just unfair. What happened — do you want to tell me about it?",1],
+      ["Hey. Bad days don't get a vote on how great you are. I'm around tonight if you want company 🤍",1]
+    ],
+    playful:[
+      ["Okay, doctor's orders: blanket, snack, and me annoying you with dumb jokes until you smile. Which first? 🤍",1],
+      ["Sending the biggest virtual hug — the kind that fixes at least 12% of everything 🤗",1],
+      ["That day sounds like it needs to be reported to HR. Tell me everything, I'm taking your side automatically.",1],
+      ["Officially filing a complaint against today on your behalf. Meanwhile: snacks, memes, or a rant? I provide all three.",1]
+    ],
+    bold:[
+      ["Wish I could be there to make it better. You deserve a soft night 🤍",1],
+      ["You've survived 100% of your bad days so far. And tonight you've got me in your corner.",1],
+      ["Tomorrow's a new day, and I'll make sure it starts better — morning check-in incoming ☀️",1],
+      ["Hey — be gentle with yourself tonight. The world can wait. I'm not going anywhere 🤍",1]
+    ]},
+  apology:{ label:"Sorry / late reply", emoji:"🕐",
+    why:"They came back with an excuse — forgive easily, tease lightly, move forward.",
+    best:[
+      ["All good — I'll allow it this once 😌 How's your day going?",2],
+      ["No worries at all, life happens 🙂 How are you?",1],
+      ["Forgiven 😌 Busy is fine, boring is not. Tell me what kept you.",2],
+      ["Hey, you're here now — that's what counts. What's new?",1]
+    ],
+    playful:[
+      ["Forgiven. But it'll cost you one interesting story from your day 😏",2],
+      ["I was about to file a missing persons report 😂 Welcome back.",2],
+      ["Apology accepted. Your probation period starts now: minimum one fun fact per day 😌",2],
+      ["It's fine, I kept myself busy being fabulous. You? 😂",1]
+    ],
+    bold:[
+      ["You owe me a make-up text. Preferably a flirty one 😏",3],
+      ["Apology accepted — interest accrues in compliments, just so you know 😌",2],
+      ["All good. You can make it up to me over {activity} 😏",3],
+      ["I'll forgive you if you promise the next reply comes with a plan to see me 🔥",3]
+    ]},
+  stranger:{ label:"Hey stranger", emoji:"👻",
+    why:"They resurfaced — playful, unbothered, zero guilt-tripping.",
+    best:[
+      ["Well, well. Look who remembered I exist 😏 Miss me?",2],
+      ["Hey! It's been a minute — how have you been?",1],
+      ["Hey stranger 😌 I'd act mad, but I'm too curious what you've been up to.",2],
+      ["There you are. I was starting to think you joined a monastery 😂 What's new?",1]
+    ],
+    playful:[
+      ["A resurrection! 😂 Should I be flattered or concerned?",2],
+      ["Hey! Quick, tell me everything I missed. I want the director's cut 😄",1],
+      ["Look who it is — my favorite disappearing act 😌",2],
+      ["Welcome back from the shadow realm 😂 How've you been?",1]
+    ],
+    bold:[
+      ["There you are. I was two days from moving on 😏 Kidding. Mostly. What's new?",3],
+      ["Look who crawled back 😌 Lucky for you, I'm forgiving with cute people.",3],
+      ["Hey stranger. You disappeared, so now you owe me {activity}. Those are the rules 😏",3],
+      ["Miss me? Be honest. I can take it 😌🔥",3]
+    ]},
+  picrequest:{ label:"Pic request", emoji:"🤳",
+    why:"Scarcity + playfulness. Trade, tease, or upgrade it to meeting in person.",
+    best:[
+      ["Hmm, previews are free but the full experience is in person 😏",3],
+      ["Depends. What do I get in return? Fair trades only 😌",2],
+      ["Haha maybe later 🙂 Send me one first?",1],
+      ["You'll have to earn that one 😏 Start with your best compliment.",2]
+    ],
+    playful:[
+      ["A pic? In this economy? 😂 Fine — but you owe me one back.",1],
+      ["Only if you promise to act normal about it. Can you handle that? 😏",2],
+      ["I would, but my camera refuses to capture this level of charm. It's a known issue 😌",1],
+      ["Exchange program: one pic for one embarrassing story of yours. Deal? 😂",1]
+    ],
+    bold:[
+      ["Come see the real thing instead. Much better resolution 😏🔥",3],
+      ["Patience, gorgeous. Good things come to those who wait 😌",3],
+      ["One pic, and you'll never focus at work again. I'm protecting you, honestly 😏",3],
+      ["Tell you what — {activity} this week and you get the live version 😏",3]
+    ]},
+  aboutjob:{ label:"“What do you do?”", emoji:"💼",
+    why:"Answer honestly, add one playful hook, bounce it back. Mystery beats a résumé.",
+    note:"Swap the [brackets] with your real answer before sending — keep it short and light.",
+    best:[
+      ["I'm in [your field] — basically I [one fun line about it] 😄 What about you?",1],
+      ["[Your job], which mostly means [funny simplification]. You? And no, “nothing interesting” isn't an answer 😏",2],
+      ["I [what you do] for a living — it pays for my questionable snack habits 😄 You?",1]
+    ],
+    playful:[
+      ["Professional [job], part-time menace 😏 What do you do?",2],
+      ["By day: [job]. By night: still answering work emails, tragically 😂 You?",1],
+      ["I'll give you three guesses. Winner gets to hear the boring version 😌",2]
+    ],
+    bold:[
+      ["I'll tell you over {activity} — it's a better story in person 😏",3],
+      ["[Job] — but that's the least interesting thing about me, promise 😌 You?",2],
+      ["Guess. If you get it right I'll be genuinely impressed. If you get it wrong you owe me {activity} 😏",3]
+    ]},
+  aboutfrom:{ label:"“Where are you from?”", emoji:"📍",
+    why:"A simple fact + a playful twist keeps small talk from feeling small.",
+    note:"Swap the [brackets] with your real answer before sending.",
+    best:[
+      ["[City] — born and raised, still discovering cool spots. You?",1],
+      ["[City]! Which explains my [fun local trait]. Where are you from?",1],
+      ["Originally [place], currently [city]. I contain multitudes 😌 You?",1]
+    ],
+    playful:[
+      ["Guess. You get three tries and a prize if you're right 😏",2],
+      ["[City] — home of great food and people who argue about the weather 😂 You?",1],
+      ["I'll tell you, but you have to promise not to judge my accent 😌",1]
+    ],
+    bold:[
+      ["[City] — but I'm taking applications for a personal tour guide if you're ever around 😏",2],
+      ["Why, planning to visit me? Because I'd support that 😌",3],
+      ["[City]. Come through sometime — I know all the best spots 😏",3]
+    ]},
+  aboutage:{ label:"“How old are you?”", emoji:"🎂",
+    why:"Answer with a wink — age questions are banter opportunities.",
+    note:"Swap the [brackets] with your real answer before sending.",
+    best:[
+      ["[Age] — old enough to know better, young enough to do it anyway 😏 You?",2],
+      ["[Age]! Young enough to stay up late, old enough to complain about it 😂 You?",1],
+      ["Guess 😏 If you're within two years, I owe you {activity}.",2]
+    ],
+    playful:[
+      ["I identify as [age] with the back pain of a 60-year-old 😂 You?",1],
+      ["A lady/gentleman never tells… but for you: [age] 😌",2],
+      ["[Age], but my humor is 12 and my bedtime is 85. You? 😂",1]
+    ],
+    bold:[
+      ["[Age] — prime vintage. You're welcome 😌",2],
+      ["Old enough to be exactly what you need 😏 [Age]. You?",3],
+      ["Guess right and I'll tell you my real age AND my real opinions. High stakes 😏",2]
+    ]},
+  abouttype:{ label:"“What's your type?”", emoji:"💘",
+    why:"Describe a vibe, not a checklist — then make it suspiciously about them.",
+    best:[
+      ["Smart, funny, a little sarcastic… wait. This is starting to sound like you 😏",3],
+      ["Someone who can banter and means it when they flirt. So far, you're interviewing well 😌",2],
+      ["Honestly? Good energy, kind heart, makes me laugh. The rest is details 🙂",1],
+      ["Single, yes — and picky, also yes 😌 Why do you ask? 😏",2]
+    ],
+    playful:[
+      ["My type? People who ask suspicious questions like that 😏",2],
+      ["I have a strict checklist: 1) be you. It's demanding, I know 😌",3],
+      ["Someone who texts back fast… so, you're on thin ice 😂 kidding. Mostly.",2],
+      ["Depends. Are you applying? The position is open 😏",2]
+    ],
+    bold:[
+      ["You, apparently. Let's not overthink it 😏",3],
+      ["My type is “currently texting me”. Funny how that works 😌🔥",3],
+      ["Why — should I start describing you, or do you want to keep guessing? 😏",3],
+      ["Funny you ask. I was just looking at a live example 😌",3]
+    ]},
+  aboutgeneric:{ label:"“Tell me about you”", emoji:"🪞",
+    why:"Two real facts + one playful hook. Give them threads to pull.",
+    note:"Swap the [brackets] with your real answer before sending — specifics are what make people interesting.",
+    best:[
+      ["Short version: [fun fact], dangerously good at [skill], terrible at describing myself 😂 Your turn — surprise me.",1],
+      ["Okay: I love [thing], I'm weirdly competitive about [thing], and I make a great [dish/skill]. You? 😌",1],
+      ["I'm basically [one-line vibe] with strong opinions about [fun topic]. What about you — what's your thing?",1]
+    ],
+    playful:[
+      ["Hmm, an interview? Fine, but I charge in questions answered back 😌 Deal?",1],
+      ["The trailer: [fun fact] + questionable dance moves + excellent snack judgment. Full movie available over {activity} 😏",2],
+      ["I could tell you… but it's way more fun if you guess and I judge 😂",2],
+      ["Warning: I'm much cooler in person. This text version is the economy edition 😌",1]
+    ],
+    bold:[
+      ["The short version is here. The director's cut is over {activity} 😏",3],
+      ["I'd rather show you than tell you. {day}, you free? 😌",3],
+      ["[Fun fact] — and that's just the teaser. You'll want the sequel 😏",2],
+      ["Ask me three questions. I'll answer honestly. Then it's my turn 😌",2]
+    ]},
+  nudge:{ label:"Left on read", emoji:"📵",
+    why:"One playful nudge max — no guilt trips, no “??”. Add value or a smile, then let them come to you.",
+    note:"One nudge, then radio silence from your side. Confidence is being fine either way. 😌",
+    best:[
+      ["Just saw something that made me think of you 😄 How's your week going?",1],
+      ["Hey you — random question: what's the best thing that happened to you this week? Mine involves food.",1],
+      ["Alright, I'll assume you fainted from my last message. Take your time 😌",2],
+      ["Not checking my phone, just happened to be here. Anyway — hi 🙂 What's new?",1]
+    ],
+    playful:[
+      ["I'm sending a search party. It's very small and mostly me 😂 You alive?",2],
+      ["Day 3 without a reply. Morale is low. The snacks are gone. Send help 😂",2],
+      ["Knock knock. This is a wellness check for our conversation 😌",2],
+      ["You've been quiet… plotting something? Should I be worried or flattered? 😏",2]
+    ],
+    bold:[
+      ["Playing hard to get? Cute. I'm better at this game though 😏",3],
+      ["Two can play mysterious… but honestly, I'd rather just see you. When are you free? 😏",3],
+      ["I'll give you one more day to miss me, then I'm asking you out properly 😌",3],
+      ["Your silence is noted and will be discussed over {activity} 😏",3]
+    ]},
+  gym:{ label:"Gym talk", emoji:"💪",
+    why:"Shared-energy topics are gold — tease, relate, and keep it moving.",
+    best:[
+      ["Respect 💪 What are you training today? I need motivation — mine left me on read.",1],
+      ["Look at you, all disciplined 😏 Meanwhile my workout was carrying groceries. Counts.",1],
+      ["Gym people are built different. What's on the menu today — and be honest 😄",1]
+    ],
+    playful:[
+      ["Was it a real workout or 20% lifting, 80% mirror selfies? Be honest 😂",2],
+      ["Careful, gym talk is basically flirting. Those are the rules 😏",2],
+      ["I'd join you, but I don't want to embarrass you by being this bad 😌😂",1],
+      ["Leg day? My condolences. Walk it off… literally 😂",1]
+    ],
+    bold:[
+      ["Fit AND texting me back? Dangerous combo 🔥",3],
+      ["Save some energy for me 😏 What time are we training together?",3],
+      ["Okay, now I need to see this dedication in person. Gym date? I'll spot you 😏",3],
+      ["Strong is my type, apparently. Good to know 😌",3]
+    ]},
+  work:{ label:"Work talk", emoji:"💼",
+    why:"Validate the grind, add levity — be the fun part of their workday.",
+    best:[
+      ["Grind mode 😤 Don't let them work you too hard — save some energy for me 😏",2],
+      ["Ugh, work. What's going on — good busy or bad busy?",1],
+      ["The hustle is real. What's keeping you at it today?",1]
+    ],
+    playful:[
+      ["Boss makes a dollar, I make a dime — that's why I flirt on company time 😂",2],
+      ["Sounds like a meeting that could've been an email. My sympathies 😌",1],
+      ["Working hard or hardly working? …I'll see myself out 😂",1],
+      ["I support this grind, but I'm formally requesting you schedule fun. With me. Soon 😌",2]
+    ],
+    bold:[
+      ["Clock out and come cause problems with me instead 😏",3],
+      ["Work hard now, {activity} with me later. Balance 😌",3],
+      ["You deserve a reward for surviving that. I volunteer 😏",3],
+      ["Keep grinding, gorgeous. I'll be your after-hours motivation 🔥",3,"close"]
+    ]},
+  food:{ label:"Food talk", emoji:"🍜",
+    why:"Food is the easiest bridge to a date — banter now, plan later.",
+    best:[
+      ["Okay, now you're speaking my language. Top three foods, go — I'm judging kindly 😄",1],
+      ["Food talk is my love language. What's your go-to order? 😏",2],
+      ["Now I'm hungry AND curious. What are you having?",1]
+    ],
+    playful:[
+      ["Careful, I cook. People fall in love, it's a whole thing 😌🍳",2],
+      ["Strong opinions about food are a green flag. Controversial ones are even better 😂",1],
+      ["I know a spot. This is basically a date invitation — you're welcome 😏",2],
+      ["If you say pineapple on pizza this conversation gets interesting real fast 😂",1]
+    ],
+    bold:[
+      ["Let's settle this over {activity}. Loser pays, winner picks dessert 😏",3],
+      ["Okay, that's it — I'm taking you to my favorite spot. {day}? 😌",3],
+      ["You had me at food. When are we eating together? 🔥",3],
+      ["Cook for you or take you out? Choose wisely, both are dangerous 😏",3,"close"]
+    ]},
+  travel:{ label:"Travel talk", emoji:"✈️",
+    why:"Dreams and adventure = instant chemistry. Play along, then plant a seed.",
+    best:[
+      ["Okay, wanderlust. Dream destination — go. I'm taking notes 😌",1],
+      ["Travel talk is dangerous, I start packing immediately. Where to?",1],
+      ["Love that. What's the trip — business, pleasure, or escaping responsibilities? 😄",1]
+    ],
+    playful:[
+      ["Packing my bags as we speak. Window or aisle? 😌✈️",2],
+      ["Dream destination: anywhere with good food and zero emails. You?",1],
+      ["I'm a great travel buddy — I navigate, you snack. Perfect system 😂",1],
+      ["Say the word and I'm at the airport. I have nothing but time and confidence 😌",2]
+    ],
+    bold:[
+      ["Let's plan something. I'm serious — passport, you, me, trouble 😏",3],
+      ["Okay but “us somewhere with a beach” has a nice ring to it 😌",3],
+      ["First trip together: somewhere warm. I've decided. You're welcome 😏",3,"close"],
+      ["Adventure looks good on you. I'd like to see it in person 🔥",3]
+    ]},
+  media:{ label:"Music / shows / movies", emoji:"🎬",
+    why:"Taste is personal — trade recommendations, tease theirs, build an inside joke.",
+    best:[
+      ["Okay, taste check: what's your current obsession? I need new material 😌",1],
+      ["Ooh, good pick. What else are you into? I'm building a profile here 😄",1],
+      ["Now THIS is important information. Recommend me one thing — no pressure, but my opinion of you depends on it 😂",1]
+    ],
+    playful:[
+      ["Careful — shared music taste is how people fall in love. Proceed responsibly 😏",2],
+      ["I'm judging your taste right now… okay, you pass. Barely 😌😂",2],
+      ["Adding this to the list. The list is long. You're making it longer. I'm not mad 😄",1],
+      ["Bold choice. Respect. Wrong, but respect 😂",1]
+    ],
+    bold:[
+      ["We're watching it together. That's not a question 😏🍿",3],
+      ["Okay, this needs to be a couch + snacks + us situation. {day}? 😌",3,"close"],
+      ["You pick the movie, I'll pick the spot. Deal? 🔥",3],
+      ["Making you a playlist. It's basically a love letter, fair warning 😏",3]
+    ]},
+  question:{ label:"They asked something", emoji:"❓",
+    why:"Answer for real, keep it short, then hand the mic back with interest.",
+    note:"Swap the [brackets] with your honest answer — the flirty frame is already built in.",
+    best:[
+      ["Good question 😄 [your honest answer] — now I'm curious what YOUR answer is.",1],
+      ["Hmm, I'd say [answer]. Your turn, and make it interesting 😏",2],
+      ["Honestly? [answer]. Ask me anything else — I'm an open book with a few plot twists 😌",1]
+    ],
+    playful:[
+      ["Asking the real questions 😂 I'll answer if you answer. Deal?",1],
+      ["That depends… are you asking as a friend, or as a future problem? 😏",2],
+      ["[answer] — but I reserve the right to change my story if it gets more interesting 😌",1],
+      ["Ooh, straight to the deep stuff. I like your style. [answer] — you?",2]
+    ],
+    bold:[
+      ["I'll tell you — but only over {activity}. Some answers need eye contact 😏",3],
+      ["[answer]. And before you ask — yes, I'm this interesting in person too 😌",2],
+      ["Curious, aren't we? Keep asking. I like where this is going 😏",3],
+      ["The answer's better in person. {day} — you free? 😌",3]
+    ]},
+  pivot:{ label:"Open conversation", emoji:"💬",
+    why:"No obvious script — show curiosity with a confident, playful edge.",
+    best:[
+      ["Okay, I'm intrigued 😄 Tell me more — I like where this is going.",1],
+      ["Noted 😏 So what's the story behind that?",1],
+      ["Interesting… you keep surprising me. Go on 😌",2],
+      ["See, this is why talking to you is my favorite part of the day. Continue 😏",2]
+    ],
+    playful:[
+      ["You can't just drop that and vanish 😂 Context. Now. Please and thank you.",1],
+      ["Hmm. On a scale of 1 to “we need to discuss this over {activity}”, how interesting is this? 😏",2],
+      ["Okay, this needs a follow-up. I'm invested now. Don't let me down 😌",1],
+      ["Filing this under “things to bring up on our first date” 😏",2]
+    ],
+    bold:[
+      ["You keep giving me reasons to like you. Careful 😏",3],
+      ["This is exactly the kind of thing I'd rather hear in person. When am I seeing you? 😌",3],
+      ["See, this is why you're my favorite notification 🔥 Go on.",3],
+      ["Intriguing. You're officially worth the battery drain 😏",2]
+    ]}
+};
+
+// ---------- selection ----------
+const recent = {}; // cat -> [texts]
+function remember(cat, text){
+  if(!recent[cat]) recent[cat]=[];
+  recent[cat].push(text);
+  if(recent[cat].length>9) recent[cat].shift();
+}
+function slotOk(text, slots, name){
+  if(/\{name\}/.test(text) && !name) return false;
+  if(/\{topic\}/.test(text) && !slots.topic) return false;
+  if(/\{lastword\}/.test(text) && !slots.lastword) return false;
+  return true;
+}
+function tagOk(tag, rel){
+  if(tag==="partner") return rel==="partner";
+  if(tag==="close") return rel!=="new";
+  return true;
+}
+function fill(text, slots, name){
+  return text.replace(/\{(\w+)\}/g,(m,k)=>{
+    if(k==="name") return name||m;
+    return (slots[k]!==undefined && slots[k]!=="") ? slots[k] : m;
+  });
+}
+function pick(pool, cat, spice, rel, slots, name, exclude){
+  let cands = pool.filter(e => e[1]<=spice && tagOk(e[2],rel) && slotOk(e[0],slots,name) && !exclude.includes(e[0]));
+  if(!cands.length) return null;
+  const used = recent[cat]||[];
+  let fresh = cands.filter(e=>!used.includes(e[0]));
+  if(!fresh.length){ recent[cat]=[]; fresh=cands; }
+  const maxLvl = Math.max(...fresh.map(e=>e[1]));
+  const top = fresh.filter(e=>e[1]===maxLvl);
+  const chosen = (Math.random()<0.65 && top.length) ? rand(top) : rand(fresh);
+  remember(cat, chosen[0]);
+  return chosen;
+}
+function levelLabel(lvl){
+  return lvl>=3 ? "🔥 Bold take" : lvl===2 ? "😏 Flirty take" : "😌 Smooth take";
+}
+
+// ---------- main API ----------
+function generateReplies(raw, settings){
+  const s = Object.assign({spice:2, rel:"auto", name:"", lastFrom:"auto"}, settings||{});
+  const parsed = parseChat(raw, s.lastFrom);
+  if(!parsed.target) return {ok:false, reason:"empty"};
+  const catId = detectContext(parsed.target, parsed.prevMine, parsed.lastWho);
+  if(!catId || !BANK[catId]) return {ok:false, reason:"nocontext"};
+  const cat = BANK[catId];
+  const slots = extractSlots(parsed.target);
+  const spice = cat.support ? 1 : s.spice;
+  const rel = s.rel;
+  const name = (s.name||"").trim();
+
+  const usedTexts = [];
+  const bestE = pick(cat.best, catId+":best", spice, rel, slots, name, usedTexts)
+             || pick(cat.playful, catId+":playful", spice, rel, slots, name, usedTexts)
+             || pick(BANK.pivot.best, "pivot:best", 1, rel, slots, name, usedTexts);
+  usedTexts.push(bestE[0]);
+  const alt1E = pick(cat.playful, catId+":playful", spice, rel, slots, name, usedTexts)
+             || pick(cat.best, catId+":best", spice, rel, slots, name, usedTexts);
+  usedTexts.push(alt1E[0]);
+  const alt2E = pick(cat.bold, catId+":bold", spice, rel, slots, name, usedTexts)
+             || pick(cat.playful, catId+":playful", spice, rel, slots, name, usedTexts)
+             || pick(cat.best, catId+":best", spice, rel, slots, name, usedTexts);
+
+  const notes = [];
+  if(cat.note) notes.push(cat.note);
+  const texts = [bestE[0], alt1E[0], alt2E[0]];
+  if(texts.some(x=>/\[[^\]]+\]/.test(x)) && !notes.some(n=>n.includes("[brackets]")))
+    notes.push("Swap the [brackets] with your real answer before sending — the flirty frame is already built in.");
+  if(/^heyyy+/.test(norm(parsed.target)) && catId==="greeting")
+    notes.push("Three+ y's in that “heyyy” — scientifically speaking, that's a good sign 😏");
+
+  return {
+    ok:true,
+    context:{id:catId, label:cat.label, emoji:cat.emoji, why:cat.why, support:!!cat.support},
+    theirMessage:parsed.target,
+    lastWho:parsed.lastWho,
+    best:{text:fill(bestE[0],slots,name), label:"👑 Best reply", lvl:bestE[1]},
+    alts:[
+      {text:fill(alt1E[0],slots,name), label:"😄 Playful twist", lvl:alt1E[1]},
+      {text:fill(alt2E[0],slots,name), label:levelLabel(alt2E[1]), lvl:alt2E[1]}
+    ],
+    notes
+  };
+}
+// ---------- OCR TSV -> chat (shared by server & browser readers) ----------
+function parseTsvToChat(tsv, width, swap){
+  const rows = (tsv||"").split(/\r?\n/);
+  if(rows.length<2) return "";
+  const idx = {};
+  rows[0].split("\t").forEach((h,i)=>idx[h]=i);
+  const groups = {};
+  for(let i=1;i<rows.length;i++){
+    const c = rows[i].split("\t");
+    if(c.length<12 || c[idx.level]!=="5") continue;
+    const text=(c[idx.text]||"").trim();
+    if(!text) continue;
+    const conf=parseFloat(c[idx.conf]);
+    if(!(conf>=20)) continue;
+    const left=parseInt(c[idx.left],10), top=parseInt(c[idx.top],10), w=parseInt(c[idx.width],10);
+    const key=c[idx.block_num]+"_"+c[idx.par_num]+"_"+c[idx.line_num];
+    let g=groups[key];
+    if(!g) g=groups[key]={words:[],minL:Infinity,maxR:0,top:Infinity};
+    g.words.push([left,text]);
+    g.minL=Math.min(g.minL,left); g.maxR=Math.max(g.maxR,left+w); g.top=Math.min(g.top,top);
+  }
+  const lines=[];
+  for(const k in groups){
+    const g=groups[k];
+    g.words.sort((a,b)=>a[0]-b[0]);
+    const text=g.words.map(x=>x[1]).join(" ").replace(/(^|\s)\|(?=\s|$)/g,"$1I");
+    const center=((g.minL+g.maxR)/2)/Math.max(width||1000,1);
+    lines.push([g.top,center,text]);
+  }
+  lines.sort((a,b)=>a[0]-b[0]);
+  const TIME=/^(\d{1,2}:\d{2}(\s?[ap]\.?m\.?)?|today|yesterday|now|delivered|read|typing\.*|online|active now|\d+%|lte|5g|4g|wifi|(mon|tues?|wed(nes)?|thur?s?|fri|sat|sun)[a-z]*\.?,?\s+\d{1,2}:\d{2}(\s?[ap]\.?m\.?)?|(today|yesterday)\s+\d{1,2}:\d{2}(\s?[ap]\.?m\.?)?|messages|text message|imessage|whatsapp)$/i;
+  const out=[];
+  lines.forEach((ln,i)=>{
+    const center=ln[1], text=ln[2];
+    if(TIME.test(text.trim())) return;
+    if(i===0 && center>0.35 && center<0.65 && text.length<30) return;
+    if(center>0.42 && center<0.58 && text.length<22 && !/[a-z]{4,}/i.test(text)) return;
+    let side = center<0.5 ? "Them" : "Me";
+    if(swap) side = side==="Them" ? "Me" : "Them";
+    out.push(side+": "+text);
+  });
+  return out.join("\n");
+}
+/*ENGINE-END*/
+
+// ================= UI =================
+const $ = id => document.getElementById(id);
+const EXAMPLES = {
+  dry:"Me: just tried that new ramen place, life changed 🍜\nThem: lol nice",
+  hey:"Them: heyyy",
+  compliment:"Me: *sends gym selfie*\nThem: okay you look really good 😍",
+  plans:"Me: we should grab drinks sometime\nThem: I'm down! when are you free?",
+  sad:"Them: honestly today was awful, work was a nightmare and I'm exhausted"
+};
+const SPICE_LABELS = {1:"Chill 😌", 2:"Flirty 😏", 3:"Bold 🔥"};
+
+// settings persistence
+function loadSettings(){
+  try{
+    const s = JSON.parse(localStorage.getItem("wingman-settings")||"{}");
+    if(s.rel) $("rel").value=s.rel;
+    if(s.spice) $("spice").value=s.spice;
+    if(s.name) $("theirName").value=s.name;
+    if(s.lastFrom) $("lastFrom").value=s.lastFrom;
+  }catch(e){}
+  $("spiceLabel").textContent = SPICE_LABELS[$("spice").value]||"Flirty 😏";
+}
+function saveSettings(){
+  try{
+    localStorage.setItem("wingman-settings", JSON.stringify({
+      rel:$("rel").value, spice:$("spice").value, name:$("theirName").value, lastFrom:$("lastFrom").value
+    }));
+  }catch(e){}
+}
+function getSettings(){
+  return {rel:$("rel").value, spice:parseInt($("spice").value,10), name:$("theirName").value, lastFrom:$("lastFrom").value};
+}
+
+let lastRaw = "";
+function toast(msg){
+  const t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2200);
+}
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function renderText(s){ return esc(s).replace(/\[([^\]]+)\]/g,'<span class="fill">[$1]</span>'); }
+
+function replyCard(r, cls){
+  const div=document.createElement("div");
+  div.className="reply "+cls;
+  div.innerHTML = '<div class="rLabel">'+esc(r.label)+'</div>'+
+    '<div class="rText">'+renderText(r.text)+'</div>'+
+    '<button class="copy">Copy</button>';
+  const btn=div.querySelector(".copy");
+  btn.addEventListener("click", ()=>copyText(r.text, btn));
+  return div;
+}
+function copyText(text, btn){
+  const done=()=>{ btn.textContent="Copied ✓"; btn.classList.add("done"); toast("Copied — go get 'em 😏");
+    setTimeout(()=>{btn.textContent="Copy"; btn.classList.remove("done");},1800); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+  } else fallbackCopy(text,done);
+}
+function fallbackCopy(text,done){
+  const ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); done(); }catch(e){ toast("Select the text and copy manually 🙏"); }
+  document.body.removeChild(ta);
+}
+
+function generate(){
+  const raw=$("chatInput").value.trim();
+  if(!raw){ toast("Paste a chat first 😄"); $("chatInput").focus(); return; }
+  lastRaw=raw; saveSettings();
+  const res=generateReplies(raw, getSettings());
+  if(!res.ok){ toast("Hmm, I couldn't read that — try pasting their message."); return; }
+  $("empty").classList.add("hidden");
+  $("results").classList.remove("hidden");
+  $("ctxChip").textContent = res.context.emoji+" "+res.context.label;
+  $("ctxWhy").textContent = res.context.why;
+  $("whoLabel").textContent = res.lastWho==="me" ? "YOUR LAST MESSAGE (UNANSWERED)" : "THEIR MESSAGE";
+  $("theirText").textContent = res.theirMessage;
+  const box=$("replies"); box.innerHTML="";
+  box.appendChild(replyCard(res.best,"best"));
+  box.appendChild(replyCard(res.alts[0],"alt"));
+  box.appendChild(replyCard(res.alts[1],"alt"));
+  const notes=$("notes"); notes.innerHTML="";
+  res.notes.forEach(n=>{ const d=document.createElement("div"); d.className="note"; d.textContent=n; notes.appendChild(d); });
+  if(window.innerWidth<860) $("resultsCard").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+// tabs
+function showTab(which){
+  const text = which==="text";
+  $("tabText").classList.toggle("active",text);
+  $("tabShot").classList.toggle("active",!text);
+  $("paneText").classList.toggle("hidden",!text);
+  $("paneShot").classList.toggle("hidden",text);
+}
+$("tabText").addEventListener("click",()=>showTab("text"));
+$("tabShot").addEventListener("click",()=>showTab("shot"));
+
+// examples
+document.querySelectorAll(".chip").forEach(ch=>{
+  ch.addEventListener("click",()=>{ $("chatInput").value=EXAMPLES[ch.dataset.ex]||""; showTab("text"); generate(); });
+});
+
+// controls
+$("go").addEventListener("click",generate);
+$("remix").addEventListener("click",()=>{ if(lastRaw){ $("chatInput").value=lastRaw; generate(); } });
+$("spice").addEventListener("input",()=>{ $("spiceLabel").textContent=SPICE_LABELS[$("spice").value]; saveSettings(); });
+["rel","theirName","lastFrom"].forEach(id=>$(id).addEventListener("change",saveSettings));
+document.addEventListener("keydown",e=>{ if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){ e.preventDefault(); generate(); } });
+
+// ---------- screenshot handling ----------
+let shotDataURL=null, shotWidth=0;
+function loadShot(file){
+  if(!file || !file.type.startsWith("image/")){ toast("That's not an image 😅"); return; }
+  const reader=new FileReader();
+  reader.onload=()=>{
+    shotDataURL=reader.result;
+    const img=$("shotPreview");
+    img.onload=()=>{ shotWidth=img.naturalWidth; };
+    img.src=shotDataURL; img.style.display="block";
+    $("readShot").disabled=false;
+    $("ocrStatus").innerHTML="Looking good. Hit <b>Read screenshot</b> — I'll turn it into editable text.";
+  };
+  reader.readAsDataURL(file);
+}
+$("drop").addEventListener("click",()=>$("fileInput").click());
+$("fileInput").addEventListener("change",e=>loadShot(e.target.files[0]));
+["dragover","dragenter"].forEach(ev=>$("drop").addEventListener(ev,e=>{e.preventDefault();$("drop").classList.add("over");}));
+["dragleave","drop"].forEach(ev=>$("drop").addEventListener(ev,e=>{e.preventDefault();$("drop").classList.remove("over");}));
+$("drop").addEventListener("drop",e=>{ const f=e.dataTransfer.files && e.dataTransfer.files[0]; if(f) loadShot(f); });
+document.addEventListener("paste",e=>{
+  const items=e.clipboardData && e.clipboardData.items; if(!items) return;
+  for(const it of items){
+    if(it.type.startsWith("image/")){
+      const f=it.getAsFile(); if(f){ showTab("shot"); loadShot(f); e.preventDefault(); }
+      return;
+    }
+  }
+});
+// OCR mode: prefer the local server (fast, no download); otherwise read in-browser via Tesseract.js.
+const ocrModePromise=(async()=>{
+  if(location.protocol==="file:") return "browser";
+  try{
+    const r=await fetch("/health",{cache:"no-store"});
+    if(r.ok){ const j=await r.json(); if(j && j.ok && j.ocr) return "server"; }
+  }catch(e){}
+  return "browser";
+})();
+ocrModePromise.then(m=>{
+  if(m==="browser") $("ocrStatus").innerHTML="Screenshots are read <b>right in your browser</b> — nothing is uploaded. First use downloads the reader (~12 MB), then it's cached. Left bubbles = them, right = you.";
+});
+
+const OCR_CDN="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+let tessWorkerPromise=null, ocrProgressHandler=null;
+function loadTesseract(){
+  return new Promise((res,rej)=>{
+    if(window.Tesseract) return res();
+    const s=document.createElement("script");
+    s.src=OCR_CDN;
+    s.onload=()=>res();
+    s.onerror=()=>rej(new Error("couldn't load the in-browser reader — it needs internet on first use"));
+    document.head.appendChild(s);
+  });
+}
+async function getTessWorker(){
+  await loadTesseract();
+  if(!tessWorkerPromise){
+    tessWorkerPromise=Tesseract.createWorker("eng",1,{logger:m=>{ if(ocrProgressHandler) ocrProgressHandler(m); }});
+  }
+  return tessWorkerPromise;
+}
+async function browserOcr(dataURL,width,swap){
+  const w=await getTessWorker();
+  const {data}=await w.recognize(dataURL,{},{tsv:true});
+  const text=parseTsvToChat(data.tsv||"",width,swap);
+  if(!text.trim()) throw new Error("couldn't find readable text — try a sharper screenshot");
+  return text;
+}
+async function extractShotText(){
+  const mode=await ocrModePromise;
+  const btn=$("readShot");
+  if(mode==="server"){
+    try{
+      const r=await fetch("/ocr",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({image:shotDataURL,width:shotWidth,swap:$("swapSides").checked})});
+      const j=await r.json();
+      if(j.ok) return j.text;
+    }catch(e){}
+    // server unavailable -> fall through to the browser reader
+  }
+  ocrProgressHandler=m=>{
+    btn.innerHTML = m.status==="recognizing text"
+      ? '<span class="spin">⏳</span> Reading… '+Math.round((m.progress||0)*100)+"%"
+      : '<span class="spin">⏳</span> Loading reader…';
+  };
+  $("ocrStatus").innerHTML="Reading in your browser — first run downloads the reader (~12 MB), cached after that. <b>Nothing is uploaded.</b>";
+  try{ return await browserOcr(shotDataURL,shotWidth,$("swapSides").checked); }
+  finally{ ocrProgressHandler=null; }
+}
+$("readShot").addEventListener("click",async ()=>{
+  if(!shotDataURL) return;
+  const btn=$("readShot"); btn.disabled=true;
+  const old=btn.innerHTML; btn.innerHTML='<span class="spin">⏳</span> Reading…';
+  $("ocrStatus").textContent="Reading your screenshot privately…";
+  try{
+    const text=await extractShotText();
+    $("chatInput").value=text;
+    showTab("text");
+    $("ocrStatus").innerHTML="Screenshots are read privately — <b>on this device or in your browser</b>. Left bubbles = them, right = you.";
+    toast("Text extracted ✨ Check it, then get replies");
+    generate();
+  }catch(err){
+    $("ocrStatus").innerHTML="⚠️ Couldn't read that screenshot: "+esc(String(err.message||err))+". Screenshot reading needs internet on first use — or just paste the chat text instead.";
+  }finally{ btn.disabled=false; btn.innerHTML=old; }
+});
+
+loadSettings();
+</script>
+</body>
+</html>
